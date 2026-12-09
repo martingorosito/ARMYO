@@ -1,0 +1,7 @@
+# Arduino / editor
+*.hex
+*.bin
+.vscode/
+# Proteus backups
+*.pdsbak
+*.workspace
