@@ -136,7 +136,7 @@ difference. The tests were done under informed consent.
 [MyoBridge](https://github.com/vroland/MyoBridge) and `LiquidCrystal_I2C`. The firmware comments are in Spanish.
 
 **3D models.** The printable parts are in [`hardware/stl/`](hardware/stl/) and also on
-[Thingiverse](https://www.thingiverse.com/thing:2866052).
+[Thingiverse](https://www.thingiverse.com/thing:2866052). They are licensed under [CC BY-SA 4.0](hardware/LICENSE.md).
 
 ## Outputs and recognition
 
@@ -152,6 +152,18 @@ Advisors: Mg. Ing. Diego A. Beltramone, Dr. Jorge F. González and Lic. Marcela 
 Laboratorio de Diseño Integrado Biomédico (DiBio, FCEFyN-UNC), to Javier Vicente and Miguel Pizarro for their help
 with 3D modelling and scanning, and to the Hospital Misericordia Nuevo Siglo rehabilitation service.
 
+## Disclaimer
+
+ARMYO is a **student research prototype** developed for a university final-year project. It is **not a certified
+medical device**: it has not been evaluated or approved by any regulatory body (such as ANMAT, FDA or a CE notified
+body), and it was tested only on the bench and in supervised first fittings with one user. The designs and firmware
+are shared for education and research and are provided **"as is", without warranty of any kind**. Anyone who
+builds, modifies or uses them does so at their own risk. Do not use them as a substitute for a prosthesis prescribed
+and fitted by qualified clinicians.
+
 ## License
 
-Firmware: [MIT](LICENSE).
+* **Firmware** (`firmware/`): [MIT](LICENSE).
+* **3D models and schematic** (`hardware/`): [CC BY-SA 4.0](hardware/LICENSE.md). You may print, modify and share
+  them, including commercially, as long as you credit Martín A. Gorosito and Nicolás Jara and share your changes
+  under the same license.
