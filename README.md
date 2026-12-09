@@ -1,22 +1,157 @@
-# Functional Upper Limb Prosthesis controlled by Myo device
+# ARMYO: a 3D-printed upper-limb prosthesis controlled by the Myo armband
 
-## Summary
-A prosthesis, whether upper, lower or of any type, is a device used to totally or partially replace a part of the body, and which is placed to improve some of its functions or for aesthetic purposes. This project focuses on the control of a functional prosthesis of upper limb using the commercial Myo Armband device. This bracelet allows to obtain the myoelectric activity of the forearm, using dry electrodes, and the detection of gestures by movements, by means of inertial sensors. It has been evaluated in an amputated patient.
+*Prótesis funcional de miembro superior controlada a partir del dispositivo Myo*
 
-## Matherials and Methods
-To carry out the project, a prosthesis has been made for a patient with an amputation below the elbow, printed in 3D. It is constituted by the Myo, a plug cone, a forearm that has a communication interface with the user, and a hand with five fingers that move independently. Inside the forearm, you will find the electronics and motors that manipulate the device.
+Final-year project (Proyecto Integrador) of the B.Sc. in Biomedical Engineering, Universidad Nacional de Córdoba
+(FCEFyN), Argentina, 2017, by **Martín A. Gorosito** and **Nicolás Jara**.
 
-The development of this project is carried out as follows:
-In the first place, an investigation is carried out about the Myo device, its connection and communication characteristics through Bluetooth, and the information it processes and detects. In addition, the anatomy and physiology of the upper limb, the characteristics of myoelectric activity, and 3D printing and scanning technology are also analyzed.
+ARMYO is a below-elbow prosthesis with five independently driven fingers. It is controlled by the commercial
+**Myo gesture-control armband**, which reads forearm muscle activity through 8 dry EMG electrodes. No disposable
+electrodes, custom signal processing or long training are needed: the user calibrates four gestures, and each one
+triggers a grip.
 
-Secondly, we proceed to the design and development of the prosthesis. A user needs assessment is performed, and the Myo device is evaluated on the amputee patient. Then the electromechanical system that commands the prosthesis is developed, with an interface that allows the user better control. The patient's arms are then scanned, and the socket cone, forearm, and hand are computer designed. Subsequently, we proceed to 3D printing and assembly of the prosthesis itself.
+![ARMYO system: prosthesis, Myo armband, socket and battery](images/armyo_system.jpg)
 
-Finally, the performance of the device is evaluated, analyzing the response of the Myo device in the amputee patient, assessing the connection between the bracelet and the plate via Bluetooth, and the response of the prosthesis itself, as well as its functionality. As there is no device with similar characteristics, it is not possible to compare the results obtained.
+## Highlights
 
-![RenderARMYO](https://user-images.githubusercontent.com/29287072/163671072-7376ff67-f6e0-4068-9566-629be5f86621.JPG)
+* **Gesture control with a commercial armband.** The Myo talks to an Arduino Nano over Bluetooth Low Energy
+  (HM-10 module running the MyoBridge firmware). Four calibrated gestures and **four modes** of four grips each.
+* **Five independent fingers.** Five SG90 servos pull nylon tendons over pulleys. Force-sensitive resistors (FSR)
+  on the thumb, index and middle fingers stop each finger when it meets resistance.
+* **Designed for one user.** The socket and forearm were modelled in SolidWorks from 3D scans of the user's arms.
+  The parts were printed in PLA on a Prusa i3. The prosthesis matched the length of the user's other arm.
+* **Simple interface.** An LCD shows the mode and the selected grip. Three buttons lock the hand, change mode and
+  switch off the backlight. Each gesture has to be made twice to act, which avoids false triggers.
+* **Low cost.** About **ARS 5,850** in materials (October 2017, Myo included). Total weight **468 g**, and battery
+  life of **more than 8 hours**.
+
+<p float="left">
+  <img src="images/armyo_render.jpg" width="49%" alt="Render of the ARMYO design"/>
+  <img src="images/hand_assembled.jpg" width="24%" alt="Printed hand with tendons"/>
+  <img src="images/forearm_interior.jpg" width="24%" alt="Electronics inside the forearm"/>
+</p>
+
+## How it works
+
+```mermaid
+flowchart LR
+    M["Myo armband<br/>8 EMG sensors + IMU"] -- "BLE: gesture events" --> B["HM-10 module<br/>(MyoBridge firmware)"]
+    B -- "serial" --> A["Arduino Nano"]
+    A -- "PWM" --> S["5 × SG90 servos"]
+    S -- "nylon tendons + pulleys" --> H["3D-printed hand"]
+    F["3 × FSR<br/>(thumb, index, middle)"] --> A
+    P["Buttons: lock, mode, backlight"] --> A
+    A --> L["16×2 LCD (I²C)"]
+    A -- "vibration feedback" --> M
+```
+
+### Modes and gestures
+
+The Myo recognises four gestures, calibrated to movements the user can make with the residual limb. The meaning of
+each gesture depends on the active mode. The grips were chosen with the user.
+
+| Myo gesture | Fine grip | Home | Everyday | Signs |
+|:--|:--|:--|:--|:--|
+| Wave out | Shoelaces | Cup / glass | Mobile phone | Rock horns |
+| Wave in | Playing cards | Small bowl | Book / magazine | Middle finger |
+| Fingers spread | Open hand | Open hand | Open hand | Peace sign |
+| Fist | Clothes peg / hair clip | Pan / kitchen utensil | Typing position | Thumbs up |
+
+<p float="left">
+  <img src="images/palm_cad_section.jpg" width="32%" alt="Tendon paths inside the palm (CAD)"/>
+  <img src="images/lcd_interface.jpg" width="32%" alt="LCD showing the mode and the selected grip"/>
+  <img src="images/grip_shoelace.jpg" width="34%" alt="Fine grip test with a shoelace"/>
+</p>
 
 ## Results
-The evaluations carried out show that it is possible to control a prosthesis from the Myo device, in an intuitive and simple way. In addition, it is feasible to apply this to a diverse number of people, with a functional and configurable anatomical design according to the user.
 
-![IMG-20171108-WA0025](https://user-images.githubusercontent.com/29287072/163671078-87e092e2-0162-4bcd-a061-0d3e3b279834.jpg)
-![IMG-20171108-WA0022](https://user-images.githubusercontent.com/29287072/163671082-0a6d7397-316b-4437-84e1-caa5af984516.jpg)
+These come from bench tests and first fittings with the user, a person with a congenital below-elbow limb
+difference. The tests were done under informed consent.
+
+* **Gesture recognition.** With the default gestures, the Myo recognised only 2 movements on the residual limb.
+  After recording four movements the user could do independently, it recognised all 4.
+* **Connection.** 24 s on average from switching on to ready to use (10 measurements). The connection was stable
+  once established.
+* **Function.**
+
+  | Task | Result |
+  |:--|:--|
+  | Phone, cup, pan, wooden spoon, magazine | ✅ lift and hold |
+  | Playing cards | ✅ hold (the other hand places them) |
+  | Typing position on a laptop | ✅ |
+  | Shoelaces, clothes peg | ⚠️ hold, but not enough force to tie or open |
+  | Bowl | ⚠️ hold, but not firmly enough to shake |
+
+* **Battery.** Voltage stayed within 0.15 V over more than 8 hours of use.
+* **First impressions.** The user could control the hand and switch functions from the first session, and putting
+  it on took about 30 s. The cables were uncomfortable, and the screen was hard to read without wrist rotation.
+
+### Limitations and future work
+
+* The SG90 servos lack the torque for heavy objects. The FSRs stopped the motors too early to be useful.
+* The Myo is slow to connect, and it became loose as the residual forearm lost muscle.
+* The long-term satisfaction evaluation was not done, because the user was still training with the Myo.
+* Next steps proposed in the report: process the raw 8-channel EMG instead of the built-in gestures, use stronger
+  actuators, move the battery and the Myo inside the prosthesis, add vibration feedback per grip, and improve the
+  thumb joint.
+
+## Repository structure
+
+```
+├── firmware/
+│   ├── ARMYO-Version_1.4/      final firmware: 4 modes, FSR grip control, lock, LCD
+│   ├── ARMYO-Version_1.3/      earlier version (2 modes)
+│   ├── ARMYO-Version_1.1/      first full version (2 modes)
+│   └── tests/                  Myo-to-Arduino Bluetooth test, FSR + button test
+├── hardware/
+│   ├── stl/                    printable parts: forearm (dorsal, ventral), wrist, palm, fingers, axes, pulleys
+│   └── electronics/            Proteus schematic (ArmMyo.pdsprj)
+└── images/
+```
+
+## Hardware
+
+| Component | Qty |
+|:--|--:|
+| Myo gesture-control armband (Thalmic Labs) | 1 |
+| Arduino Nano | 1 |
+| HM-10 BLE module, flashed with [MyoBridge](https://github.com/vroland/MyoBridge) | 1 |
+| SG90 micro servo | 5 |
+| FSR force sensor + LM358 op-amp | 3 + 2 |
+| 16×2 LCD with I²C adapter | 1 |
+| Push buttons | 3 |
+| Power bank, 10,400 mAh (USB) | 1 |
+| Nylon line, PLA (≈ 270 g) | — |
+
+![Schematic](images/schematic.jpg)
+
+**Pins (firmware v1.4).**
+* Servos: little finger D10, ring D9, middle D6, index D5, thumb D3.
+* HM-10: SoftwareSerial on D2/D4 at 115200 baud.
+* Buttons: lock D8, mode D13, backlight D7.
+* FSRs: A0 (thumb), A1 (index), A2 (middle).
+* LCD: I²C at address 0x27.
+
+**Firmware dependencies.** The `Servo`, `SoftwareSerial` and `Wire` libraries that ship with the Arduino IDE, plus
+[MyoBridge](https://github.com/vroland/MyoBridge) and `LiquidCrystal_I2C`. The firmware comments are in Spanish.
+
+**3D models.** The printable parts are in [`hardware/stl/`](hardware/stl/) and also on
+[Thingiverse](https://www.thingiverse.com/thing:2866052).
+
+## Outputs and recognition
+
+* Gorosito, M. A., Jara, N., Beltramone, D. A., Rivarola, M. F. & González, J. (2017). *Control de prótesis
+  funcional de miembro superior mediante dispositivo Myo*. Congreso Argentino de Bioingeniería (SABI), rehabilitation
+  engineering track.
+* Selected for the INNOVAR 2018 national innovation catalogue (Argentina).
+* Featured in local media coverage, and presented at TEDx Universidad Católica de Córdoba.
+
+## Acknowledgements
+
+Advisors: Mg. Ing. Diego A. Beltramone, Dr. Jorge F. González and Lic. Marcela F. Rivarola. Thanks to the
+Laboratorio de Diseño Integrado Biomédico (DiBio, FCEFyN-UNC), to Javier Vicente and Miguel Pizarro for their help
+with 3D modelling and scanning, and to the Hospital Misericordia Nuevo Siglo rehabilitation service.
+
+## License
+
+Firmware: [MIT](LICENSE).
